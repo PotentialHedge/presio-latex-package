@@ -10,6 +10,10 @@ compile, and upload the PDF. Presio picks both up automatically.
 [![Open in Overleaf](https://img.shields.io/badge/Open%20in%20Overleaf-1F2A37?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/starter/main.tex&snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/presio.sty&snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/starter/clip.gif&snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/starter/poster.png&snip_name[]=main.tex&snip_name[]=presio.sty&snip_name[]=clip.gif&snip_name[]=poster.png&engine=pdflatex)
 [![Present on Presio](https://img.shields.io/badge/Present%20on%20Presio-7C3AED)](https://presio.xyz/present?from=https://github.com/benedict-armstrong/presio-latex-package/blob/main/starter/main.pdf)
 
+> [!Note]
+>  If you prefer **typst** check out the [presio typst counterpart](https://github.com/benedict-armstrong/presio-typst-package)
+
+
 ```latex
 \documentclass{beamer}
 \usepackage{presio}
@@ -107,14 +111,14 @@ per overlay, so every resulting PDF page gets its own copy.
 \presiomedia[width=0.5\linewidth, poster=frames/first.png]{clips/demo.gif}
 ```
 
-| Option | Default | Meaning |
-|---|---|---|
-| `width` | `0.6\linewidth` | Width of the media box |
-| `height` | from `aspect-ratio` | Height of the media box |
-| `aspect-ratio` | `16/9` | Used when `height` is not given |
-| `poster` | none | Image drawn in the printed PDF in place of the video |
-| `autoplay` | `false` | Start playing when the slide appears |
-| `loop` | `false` | Repeat when finished |
+| Option         | Default             | Meaning                                              |
+| -------------- | ------------------- | ---------------------------------------------------- |
+| `width`        | `0.6\linewidth`     | Width of the media box                               |
+| `height`       | from `aspect-ratio` | Height of the media box                              |
+| `aspect-ratio` | `16/9`              | Used when `height` is not given                      |
+| `poster`       | none                | Image drawn in the printed PDF in place of the video |
+| `autoplay`     | `false`             | Start playing when the slide appears                 |
+| `loop`         | `false`             | Repeat when finished                                 |
 
 Sources are classified automatically:
 
