@@ -7,7 +7,7 @@ Speaker notes and embedded media for PDF slide decks presented with
 Write your notes next to the slide they belong to, drop a video into a frame,
 compile, and upload the PDF. Presio picks both up automatically.
 
-[![Open in Overleaf](https://img.shields.io/badge/Open%20in%20Overleaf-1F2A37?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/starter/main.tex&snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/starter/presio.sty&snip_name[]=main.tex&snip_name[]=presio.sty&engine=pdflatex)
+[![Open in Overleaf](https://img.shields.io/badge/Open%20in%20Overleaf-1F2A37?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/starter/main.tex&snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/presio.sty&snip_name[]=main.tex&snip_name[]=presio.sty&engine=pdflatex)
 
 ```latex
 \documentclass{beamer}
@@ -45,9 +45,9 @@ page per slide.
 
 Copy `presio.sty` next to your `.tex` file. That's the whole install — no
 package manager involved, and it works on every TeX Live version Overleaf
-offers. The [`starter/`](starter/) directory is a ready-made project you can
-upload as-is, or click **Open in Overleaf** at the top of this README to seed a
-project from the latest release zip.
+offers. The [`starter/`](starter/) directory is a ready-made deck that
+exercises every feature of the package — run `make starter` to populate it, or
+click **Open in Overleaf** at the top of this README to seed a project from it.
 
 ### TeX Live / MiKTeX
 

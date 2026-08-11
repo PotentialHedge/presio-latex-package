@@ -12,8 +12,10 @@
 *.synctex.gz
 
 # Compiled decks
-example/demo.pdf
 starter/main.pdf
+
+# Generated from the root presio.sty for builds and the Overleaf zip
+starter/presio.sty
 
 # Sidecars written during the build; they end up inside the PDF
 notes-slide-*.json

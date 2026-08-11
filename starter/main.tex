@@ -1,55 +1,76 @@
-% Presio starter deck.
-%
-% Compile with pdfLaTeX or LuaLaTeX (not XeLaTeX), then upload the PDF to
-% https://presio.xyz — your speaker notes and media come with it.
-%
-% On Overleaf this project works as-is: presio.sty sits next to this file.
-
+% Presio starter deck — exercises every feature of the presio package.
+% Build with: latexmk -pdf main.tex
 \documentclass{beamer}
 \usepackage{presio}
 
-\title{Your talk}
-\author{Your name}
-\date{\today}
+\title{Presio for LaTeX}
+\author{}
+\date{}
 
 \begin{document}
 
 \begin{frame}
   \titlepage
-  \presionote{Say hello. Mention how long the talk will run.}
+  \presionote{Welcome everyone. Keep this bit short.}
 \end{frame}
 
-\begin{frame}{A slide with a note}
-  Speaker notes live next to the slide in Presio's controller, rendered as
-  markdown. Viewers never see them.
+\begin{frame}{A one-line note}
+  Notes are attached to the PDF and show up in Presio's controller.
+  \presionote{Blank lines in the argument become markdown paragraphs.
 
-  \presionote{Blank lines become paragraphs.
-
-  Characters like \_ \& \% \# come through fine.}
+  Like this one. Characters such as \_ \& \% \# survive.}
 \end{frame}
 
-\begin{frame}[fragile]{A slide with richer notes}
-  Use the environment when you want lists or hard line breaks. The frame has to
-  be marked \texttt{[fragile]}.
-
+\begin{frame}[fragile]{Markdown notes}
+  The environment form keeps line breaks, so lists work.
   \begin{presionotes}
-Cover these in order:
+Run through these in order:
 
-- the problem
-- the approach
-- the numbers
+- open the dashboard
+- show the sync code
+- hand the controller over
 
-**Stop** at ten minutes.
+**Don't** forget the timer.
   \end{presionotes}
 \end{frame}
 
-\begin{frame}{A slide with a video}
+\begin{frame}{Overlays}
+  \begin{itemize}
+    \item<1-> Each overlay is its own PDF page\ldots
+    \item<2-> \ldots and gets its own copy of the note.
+  \end{itemize}
+  \presionote{This note lands on both pages of the frame.}
+\end{frame}
+
+\begin{frame}{A YouTube embed}
   \begin{center}
     \presiomedia[width=0.7\linewidth]{https://www.youtube.com/watch?v=dQw4w9WgXcQ}
   \end{center}
-
-  \presionote{Presio swaps the placeholder for the real player, in sync with
-  your viewers.}
+  \presionote{Presio replaces the placeholder with the real player.}
 \end{frame}
 
+\begin{frame}{A direct video URL}
+  \begin{center}
+    \presiomedia[width=0.7\linewidth, autoplay, loop]%
+      {https://upload.wikimedia.org/wikipedia/commons/7/79/Big_Buck_Bunny_small.ogv.360p.webm}
+  \end{center}
+  \presionote{Autoplay and loop are passed through to the viewer.}
+\end{frame}
+
+\begin{frame}{A local file}
+  \begin{center}
+    \presiomedia[width=0.6\linewidth, poster=assets/poster.png, loop]%
+      {assets/clip.gif}
+  \end{center}
+  \presionote{The GIF is embedded in the PDF itself, so this deck works offline.}
+\end{frame}
+
+\begin{frame}{Short and Vimeo links}
+  \presiomedia[width=0.35\linewidth]{https://youtu.be/dQw4w9WgXcQ?t=42}
+  \hfill
+  \presiomedia[width=0.35\linewidth]{https://vimeo.com/76979871}
+  \presionote{Both link shapes are recognised and the video id extracted.}
+\end{frame}
+
+% \setbeamertemplate{navigation symbols}{}  % hide the beamer controls at the bottom of every slide
 \end{document}

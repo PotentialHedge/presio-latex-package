@@ -401,16 +401,17 @@
 \cs_generate_variant:Nn \__presio_record:n { x }
 
 %% The visible box. \zsavepos fires at its top-left corner; the box hangs below
-%% the baseline and occupies no height, so the saved point is its top edge. The
-%% raised box keeps its natural width, so no extra \hspace is needed -- adding
-%% one makes the placeholder twice as wide as requested and wraps neighbours
-%% onto the next line.
+%% the baseline and reports its height as depth (height 0, depth == box height),
+%% so the saved point is its top edge and the box pushes layout below it as
+%% expected rather than zeroing the line. The raised box keeps its natural
+%% width, so no extra \hspace is needed -- adding one makes the placeholder
+%% twice as wide as requested and wraps neighbours onto the next line.
 \cs_new_protected:Npn \__presio_placeholder:
   {
     \mbox
       {
         \zsavepos { presio@media@ \int_use:N \g__presio_media_int }
-        \raisebox { -\l__presio_h_dim } [ 0pt ] [ 0pt ]
+        \raisebox { -\l__presio_h_dim } [ 0pt ] [ \l__presio_h_dim ]
           {
             \tl_if_empty:NTF \l__presio_poster_tl
               { \__presio_stock_poster: }
