@@ -1,0 +1,55 @@
+% Presio starter deck.
+%
+% Compile with pdfLaTeX or LuaLaTeX (not XeLaTeX), then upload the PDF to
+% https://presio.xyz — your speaker notes and media come with it.
+%
+% On Overleaf this project works as-is: presio.sty sits next to this file.
+
+\documentclass{beamer}
+\usepackage{presio}
+
+\title{Your talk}
+\author{Your name}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \presionote{Say hello. Mention how long the talk will run.}
+\end{frame}
+
+\begin{frame}{A slide with a note}
+  Speaker notes live next to the slide in Presio's controller, rendered as
+  markdown. Viewers never see them.
+
+  \presionote{Blank lines become paragraphs.
+
+  Characters like \_ \& \% \# come through fine.}
+\end{frame}
+
+\begin{frame}[fragile]{A slide with richer notes}
+  Use the environment when you want lists or hard line breaks. The frame has to
+  be marked \texttt{[fragile]}.
+
+  \begin{presionotes}
+Cover these in order:
+
+- the problem
+- the approach
+- the numbers
+
+**Stop** at ten minutes.
+  \end{presionotes}
+\end{frame}
+
+\begin{frame}{A slide with a video}
+  \begin{center}
+    \presiomedia[width=0.7\linewidth]{https://www.youtube.com/watch?v=dQw4w9WgXcQ}
+  \end{center}
+
+  \presionote{Presio swaps the placeholder for the real player, in sync with
+  your viewers.}
+\end{frame}
+
+\end{document}

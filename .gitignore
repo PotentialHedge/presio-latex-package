@@ -1,0 +1,20 @@
+# LaTeX build products
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
+
+# Compiled decks
+example/demo.pdf
+starter/main.pdf
+
+# Sidecars written during the build; they end up inside the PDF
+notes-slide-*.json
+media-slide-*.json

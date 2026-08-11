@@ -1,0 +1,75 @@
+% Exercises every feature of the presio package.
+% Build with: TEXINPUTS=..: latexmk -pdf demo.tex
+\documentclass{beamer}
+\usepackage{presio}
+
+\title{Presio for LaTeX}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \presionote{Welcome everyone. Keep this bit short.}
+\end{frame}
+
+\begin{frame}{A one-line note}
+  Notes are attached to the PDF and show up in Presio's controller.
+  \presionote{Blank lines in the argument become markdown paragraphs.
+
+  Like this one. Characters such as \_ \& \% \# survive.}
+\end{frame}
+
+\begin{frame}[fragile]{Markdown notes}
+  The environment form keeps line breaks, so lists work.
+  \begin{presionotes}
+Run through these in order:
+
+- open the dashboard
+- show the sync code
+- hand the controller over
+
+**Don't** forget the timer.
+  \end{presionotes}
+\end{frame}
+
+\begin{frame}{Overlays}
+  \begin{itemize}
+    \item<1-> Each overlay is its own PDF page\ldots
+    \item<2-> \ldots and gets its own copy of the note.
+  \end{itemize}
+  \presionote{This note lands on both pages of the frame.}
+\end{frame}
+
+\begin{frame}{A YouTube embed}
+  \begin{center}
+    \presiomedia[width=0.7\linewidth]{https://www.youtube.com/watch?v=dQw4w9WgXcQ}
+  \end{center}
+  \presionote{Presio replaces the placeholder with the real player.}
+\end{frame}
+
+\begin{frame}{A direct video URL}
+  \begin{center}
+    \presiomedia[width=0.7\linewidth, autoplay, loop]%
+      {https://upload.wikimedia.org/wikipedia/commons/7/79/Big_Buck_Bunny_small.ogv.360p.webm}
+  \end{center}
+  \presionote{Autoplay and loop are passed through to the viewer.}
+\end{frame}
+
+\begin{frame}{A local file}
+  \begin{center}
+    \presiomedia[width=0.6\linewidth, poster=assets/poster.png, loop]%
+      {assets/clip.gif}
+  \end{center}
+  \presionote{The GIF is embedded in the PDF itself, so this deck works offline.}
+\end{frame}
+
+\begin{frame}{Short and Vimeo links}
+  \presiomedia[width=0.35\linewidth]{https://youtu.be/dQw4w9WgXcQ?t=42}
+  \hfill
+  \presiomedia[width=0.35\linewidth]{https://vimeo.com/76979871}
+  \presionote{Both link shapes are recognised and the video id extracted.}
+\end{frame}
+
+\end{document}
