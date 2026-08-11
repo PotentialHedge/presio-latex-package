@@ -1,14 +1,12 @@
-name: Release starter zip
+name: Release overleaf-starter
 
 # Builds the self-contained starter as presio-starter.zip and attaches it to a
-# GitHub release against the latest tag, so it can seed an Overleaf project (or
-# be downloaded directly). The "Open in Overleaf" button in the README points at
-# the latest release's download URL.
+# rolling release tagged `overleaf-starter`, so the "Open in Overleaf" button
+# in the README always seeds a project from the latest commit on main.
 
 on:
   push:
     branches: [main]
-    tags: ["v*"]
     paths:
       - presio.sty
       - starter/**
@@ -24,22 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Resolve tag to release
-        id: tag
-        run: |
-          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
-            echo "name=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
-          else
-            latest="$(git describe --tags --abbrev=0)"
-            echo "Resolved latest tag: $latest"
-            echo "name=$latest" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Check out the tag's tree
-        run: git checkout -B release "${{ steps.tag.outputs.name }}"
 
       - name: Sync presio.sty into starter
         run: cp presio.sty starter/presio.sty
@@ -50,10 +32,14 @@ jobs:
       - name: Verify archive contents
         run: unzip -l presio-starter.zip
 
-      - name: Create or update release and attach zip
+      - name: Update overleaf-starter release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.tag.outputs.name }}
+          tag_name: overleaf-starter
+          name: overleaf-starter
+          body: Rolling build of the Presio LaTeX starter deck from the latest
+            commit on `main`. Rebuilt automatically whenever `presio.sty`,
+            `starter/`, or the Makefile change.
           files: presio-starter.zip
-          generate_release_notes: true
           fail_on_unmatched_files: true
+          prerelease: true
