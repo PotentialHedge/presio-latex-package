@@ -16,7 +16,7 @@ starter: starter/presio.sty
 #   https://www.overleaf.com/docs?snip_uri=<url of presio-starter.zip>
 zip: starter/presio.sty
 	rm -f presio-starter.zip
-	cd starter && zip -q -r ../presio-starter.zip main.tex presio.sty README.md assets
+	cd starter && zip -q -r ../presio-starter.zip main.tex presio.sty README.md clip.gif poster.png
 
 clean:
 	cd starter && latexmk -C >/dev/null 2>&1 || true

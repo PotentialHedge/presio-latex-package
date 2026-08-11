@@ -6,8 +6,8 @@ kind of `\presiomedia` source (YouTube, Vimeo, direct URL, local file).
 
 Everything needed is in this directory — `presio.sty` is copied next to
 `main.tex` by `make` (or bundled in the Overleaf zip), so there is nothing to
-install. The `assets/` folder holds the local media used by the demo frames;
-replace it with your own when you adapt the deck.
+install. `clip.gif` and `poster.png` are the local media used by the demo frames;
+replace them with your own when you adapt the deck.
 
 ## Use it on Overleaf
 

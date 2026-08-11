@@ -11,8 +11,6 @@
 *.xdv
 *.synctex.gz
 
-# Compiled decks
-starter/main.pdf
 
 # Generated from the root presio.sty for builds and the Overleaf zip
 starter/presio.sty
