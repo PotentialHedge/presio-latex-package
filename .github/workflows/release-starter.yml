@@ -1,0 +1,51 @@
+name: Release starter zip
+
+# Builds the self-contained starter as presio-starter.zip and attaches it to a
+# GitHub release, so it can seed an Overleaf project (or be downloaded
+# directly). The "Open in Overleaf" button in the README points at the latest
+# release asset URL below.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to release (must already exist)'
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve tag
+        id: tag
+        run: |
+          if [ -n "${{ inputs.tag }}" ]; then
+            echo "name=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sync presio.sty into starter
+        run: cp presio.sty starter/presio.sty
+
+      - name: Build starter zip
+        run: make zip
+
+      - name: Verify archive contents
+        run: unzip -l presio-starter.zip
+
+      - name: Create release and attach zip
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          files: presio-starter.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true

@@ -7,6 +7,8 @@ Speaker notes and embedded media for PDF slide decks presented with
 Write your notes next to the slide they belong to, drop a video into a frame,
 compile, and upload the PDF. Presio picks both up automatically.
 
+[![Open in Overleaf](https://img.shields.io/badge/Open%20in%20Overleaf-1F2A37?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https://github.com/benedict-armstrong/presio-latex-package/releases/latest/download/presio-starter.zip)
+
 ```latex
 \documentclass{beamer}
 \usepackage{presio}
@@ -44,7 +46,8 @@ page per slide.
 Copy `presio.sty` next to your `.tex` file. That's the whole install — no
 package manager involved, and it works on every TeX Live version Overleaf
 offers. The [`starter/`](starter/) directory is a ready-made project you can
-upload as-is.
+upload as-is, or click **Open in Overleaf** at the top of this README to seed a
+project from the latest release zip.
 
 ### TeX Live / MiKTeX
 
