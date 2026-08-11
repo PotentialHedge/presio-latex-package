@@ -7,7 +7,7 @@ Speaker notes and embedded media for PDF slide decks presented with
 Write your notes next to the slide they belong to, drop a video into a frame,
 compile, and upload the PDF. Presio picks both up automatically.
 
-[![Open in Overleaf](https://img.shields.io/badge/Open%20in%20Overleaf-1F2A37?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/starter/main.tex&snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/presio.sty&snip_name[]=main.tex&snip_name[]=presio.sty&engine=pdflatex)
+[![Open in Overleaf](https://img.shields.io/badge/Open%20in%20Overleaf-1F2A37?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/starter/main.tex&snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/presio.sty&snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/starter/assets/clip.gif&snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/starter/assets/poster.png&snip_name[]=main.tex&snip_name[]=presio.sty&snip_name[]=assets/clip.gif&snip_name[]=assets/poster.png&engine=pdflatex)
 
 ```latex
 \documentclass{beamer}
