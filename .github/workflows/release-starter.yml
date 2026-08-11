@@ -8,7 +8,7 @@ name: Release starter zip
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    tags: ["v*"]
     paths:
       - presio.sty
       - starter/**
