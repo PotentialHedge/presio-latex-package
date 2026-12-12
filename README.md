@@ -9,6 +9,7 @@ compile, and upload the PDF. Presio picks both up automatically.
 
 [![Open in Overleaf](https://img.shields.io/badge/Open%20in%20Overleaf-1F2A37?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/starter/main.tex&snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/presio.sty&snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/starter/clip.gif&snip_uri[]=https://raw.githubusercontent.com/benedict-armstrong/presio-latex-package/main/starter/poster.png&snip_name[]=main.tex&snip_name[]=presio.sty&snip_name[]=clip.gif&snip_name[]=poster.png&engine=pdflatex)
 [![Present on Presio](https://img.shields.io/badge/Present%20on%20Presio-7C3AED)](https://presio.xyz/present?from=https://github.com/benedict-armstrong/presio-latex-package/blob/main/starter/main.pdf)
+[![Preview in VS Code](https://img.shields.io/badge/Preview%20in%20VS%20Code-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=presio.presio-preview)
 
 > [!Note]
 >  If you prefer **typst** check out the [presio typst counterpart](https://github.com/benedict-armstrong/presio-typst-package)
@@ -53,6 +54,13 @@ package manager involved, and it works on every TeX Live version Overleaf
 offers. The [`starter/`](starter/) directory is a ready-made deck that
 exercises every feature of the package — run `make starter` to populate it, or
 click **Open in Overleaf** at the top of this README to seed a project from it.
+
+### Preview in VS Code
+
+The [Presio Preview](https://marketplace.visualstudio.com/items?itemName=presio.presio-preview) extension shows a compiled deck next to its source,
+drawn by Presio's own renderer: videos and GIFs play on their slides, with the
+speaker notes alongside. It reloads whenever the PDF is rebuilt, so pair it
+with `latexmk -pvc` (or LaTeX Workshop's build on save).
 
 ### TeX Live / MiKTeX
 
