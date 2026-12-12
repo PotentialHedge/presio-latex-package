@@ -108,6 +108,7 @@ per overlay, so every resulting PDF page gets its own copy.
 ```latex
 \presiomedia[width=0.7\linewidth]{https://www.youtube.com/watch?v=dQw4w9WgXcQ}
 \presiomedia[width=8cm, autoplay, loop]{clips/demo.mp4}
+\presiomedia[width=8cm, autoplay, keyframes={2, 4.5}]{clips/steps.mp4}
 \presiomedia[width=0.5\linewidth, poster=frames/first.png]{clips/demo.gif}
 ```
 
@@ -119,6 +120,7 @@ per overlay, so every resulting PDF page gets its own copy.
 | `poster`       | none                | Image drawn in the printed PDF in place of the video |
 | `autoplay`     | `false`             | Start playing when the slide appears                 |
 | `loop`         | `false`             | Repeat when finished                                 |
+| `keyframes`    | none                | Videos: seconds at which next / previous stop, like builds (below) |
 
 Sources are classified automatically:
 
@@ -130,6 +132,12 @@ Sources are classified automatically:
 
 Local files must be `.gif`, `.mp4` or `.webm`. A missing file is reported as a
 warning and skipped rather than failing the build.
+
+`keyframes` turn a video into steps. While presenting, next plays on to the next
+keyframe and stops there (pressed while it plays, it skips straight there);
+after the last, it plays the rest, and the next press goes to the next slide.
+Previous goes back to the keyframe before. They apply to video files and video
+URLs, not GIFs or YouTube / Vimeo.
 
 Where the placeholder box lands on the page is where Presio puts the player, so
 position it as you would any other figure.
@@ -153,7 +161,7 @@ which lists every sidecar it finds and flags malformed ones.
 
 ## Status
 
-v0.1.0 — working, and verified against Presio's own PDF reader, but young. Known
+v0.2.0 — working, and verified against Presio's own PDF reader, but young. Known
 gaps:
 
 - no XeLaTeX support (see Requirements)

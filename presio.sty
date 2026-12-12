@@ -16,7 +16,8 @@
 %%
 %%   notes-slide-<N>.json        {"slide": N, "notes": "<markdown>"}
 %%   media-slide-<N>-<id>.json   {slide, id, kind, mime, x_pt, y_pt, w_pt,
-%%                                h_pt, autoplay, loop, + filename | url}
+%%                                h_pt, autoplay, loop, + filename | url,
+%%                                + keyframes for a video when given}
 %%
 %% plus, for local media, the raw bytes as media-<id>.<ext>. This package emits
 %% exactly those, so a deck compiled with it behaves in Presio the same as one
@@ -31,7 +32,7 @@
 %% ---------------------------------------------------------------------------
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesExplPackage{presio}{2026/08/11}{0.1.0}
+\ProvidesExplPackage{presio}{2026/12/12}{0.2.0}
   {Speaker notes and embedded media for Presio}
 
 %% Attaching files needs pdfTeX or LuaTeX in PDF mode: embedfile has no
@@ -226,6 +227,8 @@
 \tl_new:N  \l__presio_poster_tl
 \bool_new:N \l__presio_autoplay_bool
 \bool_new:N \l__presio_loop_bool
+\clist_new:N \l__presio_keyframes_clist
+\tl_new:N \l__presio_kf_tl
 
 \keys_define:nn { presio / media }
   {
@@ -237,6 +240,7 @@
     autoplay     .default:n  = { true },
     loop         .bool_set:N = \l__presio_loop_bool,
     loop         .default:n  = { true },
+    keyframes    .clist_set:N = \l__presio_keyframes_clist,
   }
 
 %% Values are expanded on the way in, so everything read back out is plain
@@ -360,6 +364,8 @@
 
 \msg_new:nnn { presio } { file-missing }
   { Media~file~'#1'~not~found;~no~placement~written. }
+\msg_new:nnn { presio } { keyframes-video }
+  { keyframes~only~apply~to~a~video~file~or~video~URL;~ignored. }
 \msg_new:nnn { presio } { rerun }
   { Presio~sidecars~are~incomplete~--~rerun~LaTeX~to~write~them. }
 
@@ -373,6 +379,7 @@
       \tl_clear:N \l__presio_poster_tl
       \bool_set_false:N \l__presio_autoplay_bool
       \bool_set_false:N \l__presio_loop_bool
+      \clist_clear:N \l__presio_keyframes_clist
       \keys_set:nn { presio / media } {#1}
       \dim_compare:nNnT \l__presio_h_dim = { 0pt }
         { \dim_set:Nn \l__presio_h_dim
@@ -397,8 +404,40 @@
       { \bool_if:NTF \l__presio_autoplay_bool { true } { false } }
     \__presio_set:nnn {#1} { loop }
       { \bool_if:NTF \l__presio_loop_bool { true } { false } }
+    \__presio_record_keyframes:n {#1}
   }
 \cs_generate_variant:Nn \__presio_record:n { x }
+
+%% keyframes = { 2, 4.5 }: moments (seconds) the presenter's next / previous
+%% step through before changing slide. Only a video file or video URL has
+%% them; each is evaluated as a number, and ones not after the start dropped.
+\cs_new_protected:Npn \__presio_record_keyframes:n #1
+  {
+    \tl_clear:N \l__presio_kf_tl
+    \clist_map_inline:Nn \l__presio_keyframes_clist
+      {
+        \fp_compare:nNnT { ##1 } > { 0 }
+          {
+            \tl_put_right:Nx \l__presio_kf_tl
+              { \tl_if_empty:NF \l__presio_kf_tl { ,~ } \fp_eval:n { ##1 } }
+          }
+      }
+    \tl_if_empty:NF \l__presio_kf_tl
+      {
+        \bool_if:nTF
+          {
+            (
+              \str_if_eq_p:ee { \__presio_get:nn {#1} { mime } } { video/mp4 }
+              || \str_if_eq_p:ee { \__presio_get:nn {#1} { mime } } { video/webm }
+            ) && (
+              \str_if_eq_p:ee { \__presio_get:nn {#1} { kind } } { file }
+              || \str_if_eq_p:ee { \__presio_get:nn {#1} { kind } } { url }
+            )
+          }
+          { \__presio_set:nnn {#1} { keyframes } { \l__presio_kf_tl } }
+          { \msg_warning:nn { presio } { keyframes-video } }
+      }
+  }
 
 %% The visible box. \zsavepos fires at its top-left corner; the box hangs below
 %% the baseline and reports its height as depth (height 0, depth == box height),
@@ -572,6 +611,11 @@
           \__presio_get:nn {#1} { autoplay } ,~
         \c__presio_dq_tl loop \c__presio_dq_tl :~
           \__presio_get:nn {#1} { loop }
+        \tl_if_empty:eF { \__presio_get:nn {#1} { keyframes } }
+          {
+            ,~ \c__presio_dq_tl keyframes \c__presio_dq_tl :~
+              [ \__presio_get:nn {#1} { keyframes } ]
+          }
         \c_right_brace_str
       }
     \iow_close:N \g__presio_iow
